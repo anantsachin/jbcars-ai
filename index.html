@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JB Cars AI Desk · 24/7 WhatsApp &amp; Instagram sales assistant · Prototype by Career Craftly</title>
+<meta name="description" content="Working prototype for JB Cars, Ahmedabad: an AI sales assistant that answers stock, price, EMI and test-drive questions on WhatsApp and Instagram 24/7. Demo data.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="JB Cars AI Desk · prototype by Career Craftly">
+<meta property="og:description" content="Every WhatsApp and Instagram enquiry answered in seconds, 24/7. Demo data.">
+<link rel="icon" href="assets/jb-logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--bg2:#111113;--card:#161618;--card2:#1C1C1F;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+--red:#E8332A;--red2:#FF5A4E;--wa:#25D366;--wa2:#128C7E;--ig1:#F58529;--ig2:#DD2A7B;--ig3:#8134AF;--amber:#FFB547;--green:#3DDC84;--blue:#5AA9FF;
+--txt:#F4F4F5;--mute:#A1A1AA;--mute2:#71717A;--disp:"Sora","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(800px 500px at 10% -10%,rgba(232,51,42,.16),transparent 60%),radial-gradient(700px 500px at 110% 30%,rgba(90,169,255,.08),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;position:relative}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px 10px;background:linear-gradient(var(--bg) 70%,rgba(10,10,11,0));backdrop-filter:blur(8px)}
+.mark{width:38px;height:38px;border-radius:10px;background:#000;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line2)}
+.mark img{width:30px;height:30px}
+.brand b{font:700 15px/1.1 var(--disp);letter-spacing:.02em;display:block}
+.brand small{font:600 10px var(--sans);color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+.pill{margin-left:auto;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,181,71,.4);border-radius:99px;padding:5px 9px;background:rgba(255,181,71,.08);white-space:nowrap}
+.main{padding:0 16px 104px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgba(10,10,11,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+.tabs .in{display:flex;justify-content:space-around;width:100%;max-width:560px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10.5px var(--sans);color:var(--mute2);padding:4px 6px;min-width:62px;position:relative}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--txt)} .tab.on svg{stroke:var(--red2);filter:drop-shadow(0 0 8px rgba(232,51,42,.7))}
+.tab .dot{position:absolute;top:0;right:14px;min-width:16px;height:16px;border-radius:9px;background:var(--red);color:#fff;font:700 9.5px/16px var(--sans);text-align:center;padding:0 4px;display:none}
+.view{display:none;animation:fade .4s ease} .view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red2);margin-top:4px}
+h1{font:700 24px/1.18 var(--disp);letter-spacing:-.01em;margin:6px 0 6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:13.5px;line-height:1.5;margin-bottom:14px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px}
+.lab{font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center} .grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;font:700 13.5px var(--sans);border-radius:12px;padding:12px 16px;box-shadow:0 8px 22px rgba(232,51,42,.28)}
+.btn.ghost{background:transparent;border:1px solid var(--line2);box-shadow:none;color:var(--txt)}
+.btn.wa{background:linear-gradient(180deg,#2BE071,#1EB858);color:#05240F;box-shadow:0 8px 22px rgba(37,211,102,.25)}
+.btn.sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn.full{width:100%}
+.tag{display:inline-block;font:600 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 8px;border:1px solid var(--line2);color:var(--mute)}
+.tag.r{color:var(--red2);border-color:rgba(255,90,78,.45);background:rgba(232,51,42,.1)}
+.tag.g{color:var(--green);border-color:rgba(61,220,132,.4);background:rgba(61,220,132,.08)}
+.tag.a{color:var(--amber);border-color:rgba(255,181,71,.4);background:rgba(255,181,71,.08)}
+.tag.b{color:var(--blue);border-color:rgba(90,169,255,.4);background:rgba(90,169,255,.08)}
+.demo-note{font:500 11px/1.4 var(--sans);color:var(--mute2);text-align:center;margin:10px 0 2px}
+.demo-note b{color:var(--amber);font-weight:600}
+/* ---------- CHAT ---------- */
+.chath{font-size:19px;margin:0 0 10px}
+.chanbar{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.chanbar button{flex:1;padding:8px;border-radius:9px;font:600 12.5px var(--sans);color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
+.chanbar button.on{background:#232327;color:#fff}
+.chanbar svg{width:15px;height:15px}
+.phone{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column;height:calc(100vh - 268px);min-height:440px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ph-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1F2C34}
+.ph-head.ig{background:#000;border-bottom:1px solid #222}
+.ph-av{width:36px;height:36px;border-radius:50%;background:#000;display:grid;place-items:center;border:1px solid #333;flex:none}
+.ph-head.ig .ph-av{border:2px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(45deg,var(--ig1),var(--ig2),var(--ig3)) border-box}
+.ph-av img{width:24px;height:24px}
+.ph-head b{font:600 14.5px var(--sans);display:flex;align-items:center;gap:5px}
+.ph-head small{font:500 11.5px var(--sans);color:#8FA3AD}
+.ph-head .ai{margin-left:auto;font:700 9.5px var(--mono);letter-spacing:.1em;color:var(--wa);border:1px solid rgba(37,211,102,.45);padding:4px 7px;border-radius:99px}
+.ph-head.ig .ai{color:#fff;border-color:#444}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;
+ background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:18px 18px}
+.msgs.ig{background:#000;background-image:none}
+.msgs>*{flex-shrink:0}
+.daychip{align-self:center;font:600 10.5px var(--sans);color:#8FA3AD;background:#1F2C34;padding:4px 10px;border-radius:8px;margin:2px 0 6px}
+.msgs.ig .msgs>*{flex-shrink:0}
+.daychip{background:transparent;color:#888}
+.b{max-width:84%;padding:7px 10px 6px;border-radius:12px;font-size:13.8px;line-height:1.42;position:relative;animation:pop .25s ease;word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.b.in{align-self:flex-start;background:#202C33;border-top-left-radius:4px}
+.b.out{align-self:flex-end;background:#005C4B;border-top-right-radius:4px}
+.msgs.ig .b.in{background:#262626;border-radius:18px}
+.msgs.ig .b.out{background:linear-gradient(135deg,#7B2FF7,#C13584);border-radius:18px}
+.b .t{display:block;text-align:right;font-size:10px;color:rgba(255,255,255,.55);margin-top:2px}
+.b.ai-b{border:1px solid rgba(232,51,42,.0)}
+.b .who{font:700 10px var(--mono);letter-spacing:.08em;color:var(--red2);display:block;margin-bottom:2px}
+.msgs.ig .b .who{color:#bbb}
+.b strong{font-weight:700}
+.typing{align-self:flex-start;background:#202C33;border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.msgs.ig .typing{background:#262626;border-radius:18px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8FA3AD;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cars{align-self:stretch;display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;animation:pop .3s ease}
+.cars::-webkit-scrollbar{display:none}
+.cc{flex:none;width:208px;background:#1A2328;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.msgs.ig .cc{background:#161616}
+.cc .art{height:92px;display:grid;place-items:center;position:relative;background:radial-gradient(120% 90% at 50% 20%,#3b4a52,#141b1f)}
+.cc .art svg{width:170px}
+.cc .art .yr{position:absolute;left:8px;top:8px;font:700 10px var(--mono);background:rgba(0,0,0,.55);padding:3px 6px;border-radius:6px}
+.cc .bd{padding:8px 10px 10px}
+.cc h4{font:700 13px/1.25 var(--disp)}
+.cc .sp{font-size:11.2px;color:#9FB0B8;margin:3px 0 6px}
+.cc .pr{font:800 16px var(--disp);color:#fff}
+.cc .pr small{font:500 10.5px var(--sans);color:#9FB0B8;margin-left:4px}
+.cc .acts{display:flex;gap:6px;margin-top:8px}
+.cc .acts button{flex:1;font:600 11px var(--sans);padding:7px 4px;border-radius:8px;background:rgba(255,255,255,.07);color:#E6F0F3}
+.cc .acts button.p{background:var(--red);color:#fff}
+.slots{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;max-width:92%;animation:pop .3s ease}
+.slots button{font:600 12px var(--sans);padding:8px 11px;border-radius:99px;border:1px solid rgba(37,211,102,.5);color:#BFF5D3;background:rgba(37,211,102,.08)}
+.msgs.ig .slots button{border-color:#555;color:#eee;background:#1a1a1a}
+.slots button.sel{background:var(--wa);color:#04240F}
+.note{align-self:center;max-width:94%;font:500 11.5px/1.45 var(--sans);color:#FFD9A0;background:rgba(255,181,71,.09);border:1px dashed rgba(255,181,71,.45);border-radius:10px;padding:8px 10px;animation:pop .3s ease}
+.note b{color:var(--amber)}
+.emi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:12.5px;margin:6px 0 2px}
+.emi span:nth-child(even){text-align:right;font-weight:700}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:#0B141A;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.phone.igm .quick,.phone.igm .composer{background:#000}
+.quick button{flex:none;font:600 11.5px var(--sans);padding:7px 11px;border-radius:99px;background:#1F2C34;color:#D5E3E9;border:1px solid rgba(255,255,255,.08)}
+.composer{display:flex;gap:8px;padding:8px 10px 10px;background:#0B141A}
+.composer input{flex:1;min-width:0;background:#1F2C34;border:0;border-radius:22px;padding:11px 14px;font-size:14px;outline:none}
+.phone.igm .composer input{background:#1a1a1a;border:1px solid #333}
+.composer button{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.phone.igm .composer button{background:linear-gradient(45deg,var(--ig1),var(--ig2),var(--ig3))}
+.composer svg{width:20px;height:20px;fill:#062}
+.phone.igm .composer svg{fill:#fff}
+.replay{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.replay small{color:var(--mute2);font-size:11.5px}
+/* ---------- STOCK ---------- */
+.finder{display:flex;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:6px 6px 6px 12px;align-items:center}
+.finder svg{width:18px;height:18px;stroke:var(--red2);fill:none;stroke-width:2;flex:none}
+.finder input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:14px;padding:8px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 12px var(--sans);padding:7px 11px;border-radius:99px;border:1px solid var(--line2);color:var(--mute)}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.understood{font-size:12px;color:var(--mute);margin:2px 0 10px;min-height:16px}
+.understood b{color:var(--txt)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.sc:active{transform:scale(.98)}
+.sc .art{height:96px;display:grid;place-items:center;position:relative;background:radial-gradient(120% 90% at 50% 20%,#3a3c41,#151517)}
+.sc .art svg{width:88%}
+.sc .art .yr{position:absolute;left:8px;top:8px;font:700 10px var(--mono);background:rgba(0,0,0,.6);padding:3px 6px;border-radius:6px}
+.sc .art .hot{position:absolute;right:8px;top:8px}
+.sc .bd{padding:9px 10px 11px}
+.sc h4{font:700 13px/1.25 var(--disp);min-height:32px}
+.sc .sp{font-size:11px;color:var(--mute);margin:4px 0 6px}
+.sc .pr{font:800 15.5px var(--disp)}
+.sc .emiL{font-size:10.5px;color:var(--mute2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:26px 10px;font-size:13px}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;background:#141416;border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;max-height:88vh;overflow-y:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:10px 16px 26px}
+.sheet.on{transform:none}
+.grab{width:42px;height:4px;border-radius:4px;background:#3a3a3e;margin:2px auto 12px}
+.sheet .art{height:150px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 20%,#3a3c41,#111);margin-bottom:12px}
+.sheet .art svg{width:80%}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.specs div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.specs small{display:block;font-size:10px;color:var(--mute2);text-transform:uppercase;letter-spacing:.08em}
+.specs b{font:700 13px var(--disp)}
+.range{width:100%;accent-color:var(--red)}
+.emibox{display:flex;justify-content:space-between;align-items:flex-end}
+.emibox .big{font:800 26px var(--disp)}
+.caption{white-space:pre-wrap;font:500 12.5px/1.5 var(--mono);background:#0E0E10;border:1px solid var(--line);border-radius:12px;padding:12px;color:#E4E4E7;max-height:260px;overflow:auto}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;font:600 12px var(--sans);padding:8px;border-radius:10px;border:1px solid var(--line2);color:var(--mute)}
+.seg button.on{background:#fff;color:#000}
+/* ---------- SELL ---------- */
+.form{display:grid;gap:10px}
+.f label{display:block;font:600 11px var(--sans);color:var(--mute);margin-bottom:5px;letter-spacing:.04em}
+.f select,.f input{width:100%;background:#0F0F11;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font-size:14px;outline:none;appearance:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.val{text-align:center;padding:18px 14px}
+.val .big{font:800 30px var(--disp);margin:6px 0 2px}
+.val .bar{height:8px;border-radius:8px;background:linear-gradient(90deg,#3a3a3e,var(--red),#3a3a3e);margin:12px 6px 4px;position:relative}
+.val .bar i{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;left:50%;transform:translateX(-50%);box-shadow:0 0 0 4px rgba(232,51,42,.4)}
+.factors{text-align:left;margin-top:12px;display:grid;gap:6px}
+.factors div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:6px}
+.factors b{color:var(--txt)}
+/* ---------- LEADS ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi small{font:600 10px var(--sans);color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.kpi b{display:block;font:800 26px/1.1 var(--disp);margin-top:4px}
+.kpi span{font-size:11px;color:var(--green)}
+.funnel{display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.fr .tr{height:10px;border-radius:6px;background:#26262a;overflow:hidden}
+.fr .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--red),var(--red2));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.fr b{color:var(--txt);text-align:right}
+.lead{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.lead:last-child{border-bottom:0}
+.lead .src{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font:800 11px var(--sans)}
+.src.wa{background:rgba(37,211,102,.15);color:var(--wa)} .src.ig{background:rgba(221,42,123,.15);color:#FF5FA2} .src.olx{background:rgba(90,169,255,.15);color:var(--blue)} .src.wk{background:rgba(255,181,71,.15);color:var(--amber)}
+.lead h5{font:700 13px var(--sans)} .lead p{font-size:12px;color:var(--mute);line-height:1.4;margin-top:2px}
+.lead .sc2{font:800 13px var(--mono);text-align:right}
+.lead.new{animation:flash 2.2s ease}
+@keyframes flash{0%,40%{background:rgba(232,51,42,.16)}100%{background:transparent}}
+.fu{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.fu:last-child{border:0}
+.fu .when{font:700 11px var(--mono);color:var(--red2);width:58px;flex:none}
+.fu .grow p{color:var(--mute);font-size:11.5px;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#fff;color:#000;font:600 13px var(--sans);padding:10px 14px;border-radius:12px;opacity:0;transition:all .3s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{font-size:11px;color:var(--mute2);text-align:center;line-height:1.5;margin:16px 0 4px}
+.foot a{color:var(--mute)}
+/* desktop side panel */
+.side{display:none}
+@media (min-width:1100px){
+ .wrap{display:grid;grid-template-columns:1fr 560px 1fr;gap:28px;max-width:1500px;margin:0 auto}
+ .side{display:block;position:sticky;top:0;height:100vh;padding:56px 10px 0 30px}
+ .side h2{font:700 30px/1.15 var(--disp);margin:12px 0}
+ .side p{color:var(--mute);font-size:14.5px;line-height:1.6;margin-bottom:14px}
+ .side ul{list-style:none;display:grid;gap:10px;margin-top:6px}
+ .side li{font-size:13.5px;color:var(--mute);padding-left:18px;position:relative}
+ .side li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px;background:var(--red)}
+ .side .by{margin-top:26px;font-size:12px;color:var(--mute2)}
+ .tabs .in{max-width:560px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div class="eyebrow">Prototype · for JB Cars</div>
+  <h2>Every enquiry answered in seconds. Even at 11 pm.</h2>
+  <p>JB Cars AI Desk replies on WhatsApp and Instagram DMs in Hinglish, Gujarati or English, shows matching cars from live stock, works out the EMI, and books the test drive. Then it hands the hot lead to your team.</p>
+  <ul><li>24/7 replies with car cards, prices and EMI</li><li>Test drives booked straight into the calendar</li><li>Sell / exchange enquiries get an instant price range</li><li>Every lead scored and followed up automatically</li><li>One-tap Instagram captions in your post format</li></ul>
+  <p style="margin-top:18px"><a class="btn sm" href="demo.mp4" target="_blank" rel="noopener">▶ Watch the 60-second demo</a></p>
+  <div class="by">Built by Career Craftly LLP · careercraftly.org<br>All cars, prices and leads shown are demo data.</div>
+</aside>
+<div class="app">
+  <header class="top">
+    <div class="mark"><img src="assets/jb-logo-white.png" alt="JB Cars"></div>
+    <div class="brand"><b>JB Cars AI Desk</b><small>WhatsApp · Instagram · 24/7</small></div>
+    <span class="pill">Demo data</span>
+  </header>
+  <main class="main">
+    <!-- CHAT -->
+    <section class="view" id="v-chat">
+      <h1 class="chath">No enquiry <em>waits till morning.</em></h1>
+      <div class="chanbar">
+        <button class="on" data-ch="wa"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</button>
+        <button data-ch="ig"><svg viewBox="0 0 24 24" fill="none" stroke="#DD2A7B" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#DD2A7B"/></svg>Instagram DM</button>
+      </div>
+      <div class="phone" id="phone">
+        <div class="ph-head" id="phHead">
+          <div class="ph-av"><img src="assets/jb-logo-white.png" alt=""></div>
+          <div><b id="phName">JB Cars <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg></b><small id="phSub">Business account · replies instantly</small></div>
+          <span class="ai">AI · ON</span>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="quick" id="quick"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="inp" placeholder="Try: diesel SUV under 8 lakh" aria-label="Message">
+          <button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button>
+        </form>
+      </div>
+      <div class="replay"><small>Type anything: budget, fuel, EMI, test drive, “meri car bechni hai”…</small><button class="btn ghost sm" id="replayBtn">↻ Replay</button></div>
+      <p class="demo-note"><b>Demo data.</b> Cars, prices and chats are illustrative. The live version syncs JB Cars’ real stock.</p>
+    </section>
+
+    <!-- STOCK -->
+    <section class="view" id="v-stock">
+      <div class="eyebrow">02 · Live stock + AI car finder</div>
+      <h1>Ask for a car <em>the way buyers do.</em></h1>
+      <p class="sub">One live catalogue feeds the chat, the website and every post. Type it like a customer would.</p>
+      <div class="finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="finder" placeholder="e.g. automatic under 9 lakh, CNG family car"></div>
+      <div class="chips" id="chips"></div>
+      <div class="understood" id="understood"></div>
+      <div class="grid" id="grid"></div>
+      <p class="demo-note"><b>Demo stock.</b> Not JB Cars’ actual inventory. Car art is illustrative, not photos.</p>
+    </section>
+
+    <!-- SELL -->
+    <section class="view" id="v-sell">
+      <div class="eyebrow">03 · Sell / exchange desk</div>
+      <h1>“Meri car ka <em>kitna milega?</em>”</h1>
+      <p class="sub">Sellers get an instant price range and an inspection slot. Your team gets a qualified purchase lead, not just a missed call.</p>
+      <div class="card form" id="sellForm">
+        <div class="f2">
+          <div class="f"><label>Make</label><select id="sMake"></select></div>
+          <div class="f"><label>Model</label><select id="sModel"></select></div>
+        </div>
+        <div class="f2">
+          <div class="f"><label>Year</label><select id="sYear"></select></div>
+          <div class="f"><label>Fuel</label><select id="sFuel"><option>Petrol</option><option>Diesel</option><option>Petrol + CNG</option><option>Electric</option></select></div>
+        </div>
+        <div class="f2">
+          <div class="f"><label>Kms driven</label><input id="sKm" type="number" value="55000" inputmode="numeric"></div>
+          <div class="f"><label>Owner</label><select id="sOwner"><option value="1">1st owner</option><option value="2">2nd owner</option><option value="3">3rd+ owner</option></select></div>
+        </div>
+        <div class="f"><label>Condition</label>
+          <div class="seg" id="sCond"><button type="button" data-v="1.04">Excellent</button><button type="button" class="on" data-v="1">Good</button><button type="button" data-v="0.92">Needs work</button></div>
+        </div>
+        <button class="btn full" id="valBtn" type="button">Get instant price range</button>
+      </div>
+      <div class="card val" id="valOut" style="display:none"></div>
+      <p class="demo-note"><b>Demo estimate.</b> The live version is tuned on JB Cars’ own past deals and current market prices.</p>
+    </section>
+
+    <!-- LEADS -->
+    <section class="view" id="v-leads">
+      <div class="eyebrow">04 · Lead CRM + follow-ups</div>
+      <h1>Every lead scored. <em>Every follow-up sent.</em></h1>
+      <p class="sub">WhatsApp, Instagram, OLX and walk-ins in one list, ranked by how ready they are to buy.</p>
+      <div class="kpis">
+        <div class="kpi"><small>Enquiries this week</small><b id="k1">0</b><span>demo figure</span></div>
+        <div class="kpi"><small>Answered under 1 min</small><b id="k2">0%</b><span>by AI, 24/7</span></div>
+        <div class="kpi"><small>Test drives booked</small><b id="k3">0</b><span>auto-reminded</span></div>
+        <div class="kpi"><small>After-hours enquiries</small><b id="k4">0</b><span>9 pm – 9 am</span></div>
+      </div>
+      <div class="card"><div class="lab" style="margin-bottom:10px">This week’s funnel</div><div class="funnel" id="funnel"></div></div>
+      <div class="card"><div class="row" style="margin-bottom:4px"><div class="lab grow">Hot leads</div><span class="tag r">AI-scored</span></div><div id="leadList"></div></div>
+      <div class="card"><div class="row" style="margin-bottom:4px"><div class="lab grow">Auto follow-ups today</div><span class="tag g">WhatsApp</span></div><div id="fuList"></div></div>
+      <p class="demo-note"><b>Demo data.</b> Numbers are masked and illustrative. No real customers shown.</p>
+    </section>
+    <p class="foot">Prototype by <b>Career Craftly LLP</b> for JB Cars, Ahmedabad · <a href="demo.mp4" target="_blank" rel="noopener">Watch demo</a> · <a href="https://careercraftly.org" target="_blank" rel="noopener">careercraftly.org</a></p>
+  </main>
+</div>
+<div></div>
+</div>
+<nav class="tabs"><div class="in">
+  <button class="tab" data-go="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>AI Chat</button>
+  <button class="tab" data-go="stock"><svg viewBox="0 0 24 24"><path d="M5 16h14M6.5 16 8 10.5A2 2 0 0 1 10 9h4a2 2 0 0 1 2 1.5L17.5 16M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg>Stock</button>
+  <button class="tab" data-go="sell"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5s2 2.7 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>Sell car</button>
+  <button class="tab" data-go="leads"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Leads<span class="dot" id="leadDot">1</span></button>
+</div></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+const Q=new URLSearchParams(location.search);const SPEED=parseFloat(Q.get('speed')||'1');
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+const W=ms=>new Promise(r=>setTimeout(r,ms*SPEED));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>'₹'+(n/100000).toFixed(n%100000===0?0:2).replace(/\.?0+$/,'')+' lakh';
+const SHOP={name:'JB Cars',area:'Near Nana Chiloda Circle, SP Ring Road, Ahmedabad (next to Westcoast KIA)',hours:'Mon–Sat 9 am–9 pm · Sun 9 am–5 pm'};
+// DEMO inventory (illustrative only)
+const CARS=[
+ {id:1,make:'Kia',model:'Sonet',var:'HTX 1.0 Turbo DCT',yr:2021,fuel:'Petrol',tr:'Automatic',own:1,km:41000,price:890000,body:'SUV',col:'#1d1f24',ins:'Active',hot:1},
+ {id:2,make:'Hyundai',model:'Venue',var:'SX(O) 1.0 Turbo DCT',yr:2020,fuel:'Petrol',tr:'Automatic',own:1,km:52000,price:825000,body:'SUV',col:'#e9e9ec',ins:'Active'},
+ {id:3,make:'Tata',model:'Nexon',var:'XZA+ AMT',yr:2021,fuel:'Petrol',tr:'Automatic',own:2,km:38500,price:860000,body:'SUV',col:'#2b5fa8',ins:'Active'},
+ {id:4,make:'Maruti',model:'Swift',var:'VXi',yr:2019,fuel:'Petrol',tr:'Manual',own:1,km:46000,price:535000,body:'Hatchback',col:'#c0262d',ins:'Active',hot:1},
+ {id:5,make:'Maruti',model:'Dzire',var:'VXi CNG',yr:2021,fuel:'Petrol + CNG',tr:'Manual',own:1,km:72000,price:610000,body:'Sedan',col:'#b9bcc2',ins:'Active'},
+ {id:6,make:'Hyundai',model:'Creta',var:'SX 1.5 CRDi',yr:2020,fuel:'Diesel',tr:'Manual',own:1,km:81000,price:1140000,body:'SUV',col:'#5a5d63',ins:'Active'},
+ {id:7,make:'Honda',model:'City',var:'V CVT',yr:2018,fuel:'Petrol',tr:'Automatic',own:2,km:64000,price:745000,body:'Sedan',col:'#f1f1f3',ins:'Expired'},
+ {id:8,make:'Mahindra',model:'XUV300',var:'W8 Diesel',yr:2020,fuel:'Diesel',tr:'Manual',own:1,km:58000,price:795000,body:'SUV',col:'#9d1c22',ins:'Active'},
+ {id:9,make:'Tata',model:'Tiago',var:'XZ+ CNG',yr:2022,fuel:'Petrol + CNG',tr:'Manual',own:1,km:33000,price:560000,body:'Hatchback',col:'#d9682b',ins:'Active'},
+ {id:10,make:'Toyota',model:'Innova Crysta',var:'2.4 GX 7-seater',yr:2018,fuel:'Diesel',tr:'Manual',own:2,km:112000,price:1475000,body:'MUV',col:'#c4c6cb',ins:'Active'},
+ {id:11,make:'BMW',model:'3 Series',var:'320d Luxury Line',yr:2016,fuel:'Diesel',tr:'Automatic',own:2,km:78000,price:1790000,body:'Sedan',col:'#111214',ins:'Active',hot:1},
+ {id:12,make:'Maruti',model:'Baleno',var:'Alpha AMT',yr:2020,fuel:'Petrol',tr:'Automatic',own:1,km:39000,price:675000,body:'Hatchback',col:'#24467a',ins:'Active'},
+];
+const RATE=10.5,TEN=60,DOWN=.2;
+function emi(p,dp=DOWN,n=TEN,r=RATE){const L=p*(1-dp),i=r/1200;return {loan:L,down:p*dp,emi:L*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1),n,r}}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.max(0,Math.min(255,Math.round(f<0?x*(1+f):x+(255-x)*f)));return `rgb(${m(r)},${m(g)},${m(b)})`}
+function carSVG(c){const b=c.body,col=c.col,dk=shade(col,-.4),lt=shade(col,.35),gl='#16222a';
+ const d={SUV:{p:'M16,70 L16,40 Q16,30 22,26 L34,15 Q38,12 46,12 L150,12 Q158,12 164,17 L184,36 Q214,39 222,46 L224,70 Z',w:['M28,33 L40,17 L72,17 L72,33 Z','M78,17 L120,17 L120,33 L78,33 Z','M126,17 L150,17 Q155,17 159,21 L171,33 L126,33 Z'],wh:[56,184],r:16,hl:[212,43],tl:[16,36],belt:36,rail:1},
+  MUV:{p:'M12,70 L12,42 Q12,34 18,30 L30,21 Q34,18 42,18 L158,18 Q166,18 172,23 L190,39 Q216,42 224,50 L226,70 Z',w:['M24,37 L36,23 L66,23 L66,37 Z','M72,23 L108,23 L108,37 L72,37 Z','M114,23 L150,23 L150,37 L114,37 Z','M156,23 Q162,23 166,27 L176,37 L156,37 Z'],wh:[54,188],r:15,hl:[214,46],tl:[12,38],belt:39},
+  Sedan:{p:'M8,68 L8,55 Q8,48 16,46 L50,43 L72,29 Q78,25 88,25 L142,25 Q152,25 160,31 L178,43 Q212,45 226,52 L228,68 Z',w:['M70,41 L80,31 Q84,29 90,29 L114,29 L114,41 Z','M120,29 L142,29 Q149,29 154,33 L165,41 L120,41 Z'],wh:[54,188],r:13,hl:[216,49],tl:[8,48],belt:43},
+  Hatchback:{p:'M22,68 L22,46 Q22,38 30,33 L46,24 Q52,21 60,21 L138,21 Q148,21 156,28 L174,42 Q204,45 214,52 L216,68 Z',w:['M36,39 L48,28 Q52,25 60,25 L94,25 L94,39 Z','M100,25 L136,25 Q143,25 148,29 L159,39 L100,39 Z'],wh:[58,180],r:13,hl:[204,49],tl:[22,41],belt:41}}[b];
+ const wheel=x=>`<circle cx="${x}" cy="70" r="${d.r+3.5}" fill="#0d0d0f"/><circle cx="${x}" cy="70" r="${d.r}" fill="#1a1a1c"/><circle cx="${x}" cy="70" r="${d.r*.62}" fill="#a7adb3"/><circle cx="${x}" cy="70" r="${d.r*.2}" fill="#2b2e33"/>`+[0,72,144,216,288].map(a=>`<line x1="${x}" y1="70" x2="${x+Math.cos(a*Math.PI/180)*d.r*.58}" y2="${70+Math.sin(a*Math.PI/180)*d.r*.58}" stroke="#6b7177" stroke-width="2"/>`).join('');
+  return `<svg viewBox="0 0 240 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="${dk}"/></linearGradient></defs><ellipse cx="120" cy="85" rx="108" ry="4.5" fill="#000" opacity=".5"/>${d.rail?`<rect x="44" y="8.5" width="104" height="3" rx="1.5" fill="#2a2c30"/>`:''}<path d="${d.p}" fill="url(#g${c.id})" stroke="rgba(255,255,255,.22)" stroke-width="1"/>${d.w.map(w=>`<path d="${w}" fill="${gl}"/>`).join('')}<path d="M${d.wh[0]-30},${d.belt+2} L${d.wh[1]+26},${d.belt+2}" stroke="${lt}" stroke-width="1" opacity=".55"/><rect x="${d.wh[0]-34}" y="62" width="${d.wh[1]-d.wh[0]+64}" height="5" rx="2.5" fill="${dk}" opacity=".9"/><rect x="${d.hl[0]}" y="${d.hl[1]}" width="10" height="4.5" rx="2" fill="#ffe2a0"/><rect x="${d.tl[0]}" y="${d.tl[1]}" width="5" height="6" rx="1.5" fill="#e8332a"/>${wheel(d.wh[0])}${wheel(d.wh[1])}</svg>`}
+const title=c=>`${c.make} ${c.model}`;
+const spec=c=>`${c.yr} · ${c.fuel} · ${c.tr==='Automatic'?'Auto':'Manual'} · ${(c.km/1000).toFixed(c.km%1000?1:0)}k km · ${c.own===1?'1st':'2nd'} owner`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+/* ---------- NLU ---------- */
+const HING=/\b(hai|hain|chahiye|chaiye|kitna|kitne|kitni|ka|ki|ke|mein|me|kya|bhai|ji|aayega|hoga|ho|sakti|sakta|wali|wala|dikhao|bata|batao|kab|aana|bechni|bechna|kal|abhi|tak|koi)\b/;
+function parse(t){t=t.toLowerCase();const o={};
+ let m=t.match(/(\d+(?:\.\d+)?)\s*(?:-|to|se)\s*(\d+(?:\.\d+)?)\s*(?:l\b|lakh|lac|lakhs)/);
+ if(m){o.min=+m[1]*1e5;o.max=+m[2]*1e5}else{m=t.match(/(\d+(?:\.\d+)?)\s*(?:l\b|lakh|lac|lakhs|lk)/);if(m)o.max=+m[1]*1e5;
+  if(m&&/(above|upar|more than|over|se zyada|plus)/.test(t)){o.min=o.max;delete o.max}}
+ if(/suv|compact suv/.test(t))o.body='SUV';else if(/sedan/.test(t))o.body='Sedan';else if(/hatch|small car|chhoti/.test(t))o.body='Hatchback';else if(/muv|7 ?seat|innova|family/.test(t))o.body=/family/.test(t)&&!/7/.test(t)?null:'MUV';
+ if(!o.body)delete o.body;
+ if(/cng/.test(t))o.fuel='CNG';else if(/diesel/.test(t))o.fuel='Diesel';else if(/\bev\b|electric/.test(t))o.fuel='Electric';else if(/petrol/.test(t))o.fuel='Petrol';
+ if(/automatic|\bauto\b|\bamt\b|\bdct\b|\bcvt\b|gearless/.test(t))o.tr='Automatic';else if(/manual/.test(t))o.tr='Manual';
+ for(const c of CARS){if(t.includes(c.model.toLowerCase())||t.includes(c.make.toLowerCase())&&!o.model){if(t.includes(c.model.toLowerCase()))o.model=c.model;else o.make=c.make}}
+ if(/german|luxury|bmw|merc|audi/.test(t)&&!o.make)o.lux=1;
+ m=t.match(/(20\d\d)\s*(?:\+|or newer|ke baad|after|onwards|se upar)/);if(m)o.yr=+m[1];
+ if(/first owner|1st owner|single owner/.test(t))o.own=1;
+ return o}
+function filt(o){return CARS.filter(c=>(!o.max||c.price<=o.max)&&(!o.min||c.price>=o.min)&&(!o.body||c.body===o.body)&&(!o.fuel||c.fuel.includes(o.fuel))&&(!o.tr||c.tr===o.tr)&&(!o.model||c.model===o.model)&&(!o.make||c.make===o.make)&&(!o.yr||c.yr>=o.yr)&&(!o.own||c.own===1)&&(!o.lux||['BMW'].includes(c.make))).sort((a,b)=>a.price-b.price)}
+function describe(o){const p=[];if(o.tr)p.push(o.tr.toLowerCase());if(o.fuel)p.push(o.fuel);if(o.body)p.push(o.body);if(o.make)p.push(o.make);if(o.model)p.push(o.model);if(o.min&&o.max)p.push(`${lakh(o.min)}–${lakh(o.max)}`);else if(o.max)p.push('under '+lakh(o.max));else if(o.min)p.push('above '+lakh(o.min));if(o.yr)p.push(o.yr+'+');if(o.own)p.push('1st owner');if(o.lux)p.push('German / luxury');return p}
+/* ---------- CHAT ---------- */
+const msgs=$('#msgs');let focus=null,hing=true,chan='wa',busy=false,runId=0,booked=false;
+const now=()=>{const d=new Date();return d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).toLowerCase()};
+let clock=null; // demo clock
+function tstamp(){if(clock){const s=clock;clock=clock.replace(/:(\d\d)/,(m,x)=>':'+String(Math.min(59,+x+1)).padStart(2,'0'));return s}return now()}
+function scrollEnd(){msgs.scrollTop=msgs.scrollHeight}
+function bubble(html,who='in',ai=false){const d=document.createElement('div');d.className='b '+who+(ai?' ai-b':'');d.innerHTML=(ai?'<span class="who">JB CARS · AI ASSISTANT</span>':'')+html+`<span class="t">${tstamp()}${who==='out'?' ✓✓':''}</span>`;msgs.appendChild(d);scrollEnd();return d}
+// customer = out (right) for realism from customer's phone view? We show the shop's inbox: customer left, AI right.
+function cust(t){return bubble(esc(t),'in')}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+async function aiSay(html,delay=900){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);scrollEnd();await W(delay);ty.remove();return bubble(html,'out',true)}
+function carCards(list){const d=document.createElement('div');d.className='cars';d.innerHTML=list.map(c=>`<div class="cc"><div class="art">${carSVG(c)}<span class="yr">${c.yr}</span></div><div class="bd"><h4>${title(c)} <span style="font-weight:500;color:#9FB0B8">${c.var}</span></h4><div class="sp">${c.fuel} · ${c.tr} · ${c.km.toLocaleString('en-IN')} km · ${c.own===1?'1st':'2nd'} owner</div><div class="pr">${lakh(c.price)}<small>EMI ~${inr(emi(c.price).emi)}/mo</small></div><div class="acts"><button data-a="emi" data-id="${c.id}">EMI</button><button data-a="td" data-id="${c.id}" class="p">Test drive</button></div></div></div>`).join('');msgs.appendChild(d);scrollEnd();return d}
+function noteSay(html){const d=document.createElement('div');d.className='note';d.innerHTML=html;msgs.appendChild(d);scrollEnd();return d}
+const T=(h,e)=>hing?h:e;
+async function replyTo(text){const t=text.toLowerCase();hing=HING.test(t)||(/[\u0A80-\u0AFF\u0900-\u097F]/.test(t));
+ const o=parse(t);
+ if(/^(hi|hello|hey|namaste|kem cho|hii+)\b/.test(t)&&Object.keys(o).length===0){await aiSay(T('Namaste! 🙏 JB Cars mein swagat hai. Budget, fuel ya model bataiye, main turant matching cars dikhata hoon.','Hi! 🙏 Welcome to JB Cars. Tell me your budget, fuel or model and I’ll show matching cars right away.'));return}
+ if(/sell|bech|exchange|valuation|purani car|my car|meri car|kitna milega/.test(t)){await aiSay(T('Bilkul! Hum cars <strong>kharidte bhi hain aur exchange</strong> bhi karte hain. Model, year aur km bhejiye, ya yeh 30-second form bhariye. Turant price range mil jayegi. 👇','Sure! We <strong>buy and exchange</strong> cars too. Send the model, year and kms, or fill this 30-second form for an instant price range. 👇'));const s=document.createElement('div');s.className='slots';s.innerHTML=`<button onclick="go('sell')">💰 ${T('Instant price range','Get instant price range')}</button>`;msgs.appendChild(s);scrollEnd();addLead({src:'wa',h:'Seller · 98•••771',p:'Wants to sell / exchange · price range shared',s:74});return}
+ if(/emi|loan|finance|kist|installment|instalment|down ?payment/.test(t)){const c=o.model?CARS.find(x=>x.model===o.model):focus||CARS[0];focus=c;return emiReply(c)}
+ if(/test ?drive|visit|aana|aaun|aa sakt|come|book|slot|dekhne|dekhna|showroom/.test(t)){const c=o.model?CARS.find(x=>x.model===o.model):focus;if(c)focus=c;return slotReply(c)}
+ if(/address|location|where|kahan|kaha|timing|open|kab tak|map/.test(t)){await aiSay(T(`📍 <strong>${SHOP.name}</strong>, ${SHOP.area}<br>🕘 ${SHOP.hours}<br>Location pin bhej raha hoon. Aane se pehle test drive slot book kar lein?`,`📍 <strong>${SHOP.name}</strong>, ${SHOP.area}<br>🕘 ${SHOP.hours}<br>Sending the location pin. Shall I hold a test-drive slot before you come?`));return}
+ const keys=Object.keys(o);
+ if(!keys.length){await aiSay(T('Samajh gaya 🙂 Thoda aur bataiye: <strong>budget</strong> (jaise 6 lakh), <strong>fuel</strong> (petrol / diesel / CNG) ya <strong>model</strong>?','Got it 🙂 Tell me a bit more: <strong>budget</strong> (e.g. 6 lakh), <strong>fuel</strong> (petrol / diesel / CNG) or a <strong>model</strong>?'));return}
+ let res=filt(o);
+ if(!res.length){const o2={...o};delete o2.body;delete o2.tr;delete o2.yr;delete o2.own;if(o2.max)o2.max*=1.15;let alt=filt(o2).slice(0,3);if(!alt.length)alt=CARS.slice().sort((a,b)=>Math.abs(a.price-(o.max||7e5))-Math.abs(b.price-(o.max||7e5))).slice(0,3);
+  await aiSay(T(`Abhi stock mein exact <strong>${describe(o).join(' ')}</strong> nahi hai. Yeh 3 sabse close options hain 👇 Aur jaise hi match aayega, main aapko yahin WhatsApp kar dunga ✅`,`Nothing in stock that is exactly <strong>${describe(o).join(' ')}</strong> right now. Here are the 3 closest 👇 I’ll WhatsApp you here the moment a match arrives ✅`));carCards(alt);focus=alt[0];addLead({src:chan,h:'Requirement · 99•••108',p:'Wants '+describe(o).join(' ')+' · stock alert set',s:61});return}
+ focus=res[0];
+ await aiSay(T(`Haan ji! <strong>${describe(o).join(' ')}</strong>: ${res.length} car${res.length>1?'s':''} ready stock mein ${res.length>1?'hain':'hai'} 👇 Sab inspected, papers clear.`,`Yes! <strong>${describe(o).join(' ')}</strong>: ${res.length} car${res.length>1?'s':''} in stock right now 👇 All inspected, papers clear.`));
+ carCards(res.slice(0,4));}
+async function emiReply(c){const e=emi(c.price);await aiSay(`<strong>${title(c)} ${c.yr}</strong> · ${lakh(c.price)}<div class="emi"><span>${T('Down payment (20%)','Down payment (20%)')}</span><span>${inr(e.down)}</span><span>${T('Loan','Loan amount')}</span><span>${inr(e.loan)}</span><span>${T('Tenure','Tenure')}</span><span>5 ${T('saal','years')}</span><span>EMI @ ${e.r}%*</span><span style="color:#7CF0A8">${inr(e.emi)}/mo</span></div><span style="font-size:11px;color:#9FB0B8">*${T('Indicative. Final rate bank approval pe.','Indicative. Final rate on bank approval.')}</span><br>${T('Down payment kam karna ho to woh bhi ho jayega. Test drive book karein?','Lower down payment is possible too. Shall I book a test drive?')}`,1100)}
+async function slotReply(c){await aiSay(T(`Zaroor! ${c?`<strong>${title(c)}</strong> ke liye `:''}yeh slots khaali hain 👇`,`Of course! ${c?`For the <strong>${title(c)}</strong>, `:''}these slots are open 👇`),800);
+ const s=document.createElement('div');s.className='slots';const days=['Sat · 5:30 pm','Sun · 11:00 am','Sun · 1:00 pm','Mon · 6:00 pm'];s.innerHTML=days.map(d=>`<button data-slot="${d}">${d}</button>`).join('');msgs.appendChild(s);scrollEnd();
+ s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||s.dataset.done)return;s.dataset.done=1;b.classList.add('sel');confirmSlot(b.dataset.slot)})}
+async function confirmSlot(slot){const c=focus||CARS[0];cust(slot);
+ await aiSay(T(`✅ <strong>Booked!</strong> ${title(c)} test drive · <strong>${slot}</strong><br>📍 JB Cars, Nana Chiloda, SP Ring Road<br>Ek din pehle aur 2 ghante pehle reminder aayega. Driving licence saath laana. 🙏`,`✅ <strong>Booked!</strong> ${title(c)} test drive · <strong>${slot}</strong><br>📍 JB Cars, Nana Chiloda, SP Ring Road<br>You’ll get a reminder a day before and 2 hours before. Please bring your driving licence. 🙏`),1000);
+ await W(500);noteSay(`<b>Only JB Cars team sees this ·</b> Lead score <b>92 · HOT</b>. Budget fits, finance interest, test drive booked. Sent to sales team + added to calendar.`);
+ booked=true;addLead({src:chan,h:(chan==='ig'?'IG DM':'WhatsApp')+' · 98•••214',p:`${title(c)} ${c.yr} · EMI asked · test drive ${slot}`,s:92,top:1});toast('🔥 New hot lead added to CRM');}
+msgs.addEventListener('click',e=>{const b=e.target.closest('.cc button');if(!b||busy)return;const c=CARS.find(x=>x.id==b.dataset.id);focus=c;
+ if(b.dataset.a==='emi'){cust(T(`${c.model} ka EMI?`,`EMI for ${c.model}?`));emiReply(c)}else{cust(T(`${c.model} ka test drive`,`Test drive for ${c.model}`));slotReply(c)}});
+$('#composer').addEventListener('submit',async e=>{e.preventDefault();const v=$('#inp').value.trim();if(!v||busy)return;$('#inp').value='';busy=true;cust(v);await replyTo(v);busy=false});
+const QUICK=['Diesel SUV under 9 lakh','CNG car 6 lakh tak','Automatic hatchback','BMW hai kya?','Meri car bechni hai','Address / timing'];
+$('#quick').innerHTML=QUICK.map(q=>`<button>${q}</button>`).join('');
+$('#quick').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;cust(b.textContent);await replyTo(b.textContent);busy=false});
+$$('.chanbar button').forEach(b=>b.onclick=()=>setChan(b.dataset.ch));
+function setChan(c){chan=c;$$('.chanbar button').forEach(x=>x.classList.toggle('on',x.dataset.ch===c));const ig=c==='ig';$('#phHead').classList.toggle('ig',ig);msgs.classList.toggle('ig',ig);$('#phone').classList.toggle('igm',ig);
+ $('#phName').innerHTML=ig?'jbcarsofficial <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3897F0"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>':'JB Cars <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
+ $('#phSub').textContent=ig?'Instagram · AI replies to DMs & story replies':'Business account · replies instantly'}
+async function demo(){const my=++runId;msgs.innerHTML='<div class="daychip">TODAY</div>';focus=null;busy=true;clock='9:47 pm';window.__chatDone=false;
+ const say=async(t,w=1100)=>{if(my!==runId)throw 0;await W(w);cust(t);await W(350)};
+ try{
+  await say('Hi! Koi automatic SUV hai 9 lakh tak?',700);if(my!==runId)return;await replyTo('Hi! Koi automatic SUV hai 9 lakh tak?');
+  await say('Sonet ka EMI kitna aayega?',2300);if(my!==runId)return;await replyTo('Sonet ka EMI kitna aayega?');
+  await say('Sunday test drive ho sakti hai?',2300);if(my!==runId)return;await replyTo('Sunday test drive ho sakti hai?');
+  await W(1300);if(my!==runId)return;const btn=[...msgs.querySelectorAll('.slots button')].find(b=>b.dataset.slot==='Sun · 11:00 am');if(btn)btn.click();
+  await W(3400);
+ }catch(e){}
+ if(my===runId){busy=false;clock=null;window.__chatDone=true}}
+$('#replayBtn').onclick=()=>{busy=false;demo()};
+/* ---------- STOCK ---------- */
+const CH=[['All',{}],['Under 6 lakh',{max:6e5}],['Automatic',{tr:'Automatic'}],['SUV',{body:'SUV'}],['CNG',{fuel:'CNG'}],['Diesel',{fuel:'Diesel'}],['Luxury',{lux:1}]];
+$('#chips').innerHTML=CH.map((c,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${c[0]}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip').forEach(x=>x.classList.toggle('on',x===b));$('#finder').value='';renderGrid(CH[b.dataset.i][1],b.dataset.i!=='0')};
+let fT;$('#finder').addEventListener('input',e=>{clearTimeout(fT);fT=setTimeout(()=>{const v=e.target.value.trim();$$('.chip').forEach((x,i)=>x.classList.toggle('on',!v&&i===0));renderGrid(v?parse(v):{},!!v)},180)});
+function renderGrid(o,show){const res=Object.keys(o).length?filt(o):CARS.slice().sort((a,b)=>(b.hot||0)-(a.hot||0));
+ $('#understood').innerHTML=show&&Object.keys(o).length?`AI understood: <b>${describe(o).join(' · ')}</b> → ${res.length} match${res.length===1?'':'es'}`:`${CARS.length} cars in stock · tap one for EMI & post`;
+ $('#grid').innerHTML=res.length?res.map(c=>`<div class="sc" data-id="${c.id}"><div class="art">${carSVG(c)}<span class="yr">${c.yr}</span>${c.hot?'<span class="tag r hot">Hot</span>':''}</div><div class="bd"><h4>${title(c)}<br><span style="font-weight:500;color:var(--mute);font-size:11.5px">${c.var}</span></h4><div class="sp">${c.fuel} · ${c.tr==='Automatic'?'Auto':'Manual'} · ${(c.km/1000).toFixed(0)}k km</div><div class="pr">${lakh(c.price)}</div><div class="emiL">EMI from ${inr(emi(c.price).emi)}/mo</div></div></div>`).join(''):`<div class="empty">No exact match in demo stock.<br>The AI would offer close options and set a stock alert.</div>`}
+$('#grid').onclick=e=>{const s=e.target.closest('.sc');if(s)openCar(+s.dataset.id)};
+function openCar(id,tab){const c=CARS.find(x=>x.id===id);const sh=$('#sheet');
+ sh.innerHTML=`<div class="grab"></div><div class="art">${carSVG(c)}</div><div class="row"><div class="grow"><div style="font:700 19px var(--disp)">${title(c)}</div><div style="color:var(--mute);font-size:13px">${c.var}</div></div><div style="font:800 21px var(--disp)">${lakh(c.price)}</div></div>
+ <div class="specs"><div><small>Year</small><b>${c.yr}</b></div><div><small>Kms</small><b>${c.km.toLocaleString('en-IN')}</b></div><div><small>Owner</small><b>${c.own===1?'1st':'2nd'}</b></div><div><small>Fuel</small><b>${c.fuel}</b></div><div><small>Gearbox</small><b>${c.tr}</b></div><div><small>Insurance</small><b>${c.ins}</b></div></div>
+ <div class="seg" id="sTabs"><button class="${tab!=='post'?'on':''}" data-t="emi">EMI calculator</button><button class="${tab==='post'?'on':''}" data-t="post">✨ Instagram post</button></div><div id="sBody"></div>
+ <div class="row" style="margin-top:12px;gap:8px"><button class="btn ghost grow" onclick="closeSheet()">Close</button><button class="btn wa grow" onclick="toast('Shared to WhatsApp (demo)')">Share on WhatsApp</button></div>`;
+ const body=sh.querySelector('#sBody');
+ const renderEmi=()=>{body.innerHTML=`<div class="card" style="margin:6px 0 0"><div class="emibox"><div><div class="lab">Monthly EMI*</div><div class="big" id="eBig"></div></div><div style="text-align:right;font-size:12px;color:var(--mute)" id="eSub"></div></div><div style="margin-top:12px;font-size:12px;color:var(--mute)">Down payment <b id="dpL" style="color:var(--txt)"></b></div><input class="range" id="dp" type="range" min="10" max="50" step="5" value="20"><div style="font-size:12px;color:var(--mute)">Tenure <b id="tnL" style="color:var(--txt)"></b></div><input class="range" id="tn" type="range" min="12" max="84" step="12" value="60"><div style="font-size:10.5px;color:var(--mute2);margin-top:6px">*Indicative at ${RATE}% p.a. Final rate depends on lender approval.</div></div>`;
+  const up=()=>{const dp=+body.querySelector('#dp').value,tn=+body.querySelector('#tn').value;const e=emi(c.price,dp/100,tn);body.querySelector('#eBig').textContent=inr(e.emi);body.querySelector('#eSub').innerHTML=`Loan ${inr(e.loan)}<br>${tn} months`;body.querySelector('#dpL').textContent=`${dp}% · ${inr(e.down)}`;body.querySelector('#tnL').textContent=`${tn/12} years`};
+  body.querySelectorAll('input').forEach(i=>i.oninput=up);up()};
+ const renderPost=(lang='en')=>{body.innerHTML=`<div class="seg" id="pl"><button data-l="en" class="${lang==='en'?'on':''}">English</button><button data-l="hi" class="${lang==='hi'?'on':''}">Hinglish</button><button data-l="gu" class="${lang==='gu'?'on':''}">ગુજરાતી hook</button></div><div class="caption" id="cap"></div><div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost grow" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cap').textContent);toast('Caption copied')">Copy caption</button><button class="btn sm grow" onclick="toast('Scheduled for 7:30 pm (demo)')">Schedule post</button></div>`;
+  typeCap(body.querySelector('#cap'),caption(c,lang));body.querySelector('#pl').onclick=e=>{const b=e.target.closest('button');if(b)renderPost(b.dataset.l)}};
+ sh.querySelector('#sTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sh.querySelectorAll('#sTabs button').forEach(x=>x.classList.toggle('on',x===b));b.dataset.t==='emi'?renderEmi():renderPost()};
+ tab==='post'?renderPost():renderEmi();$('#scrim').classList.add('on');sh.classList.add('on');sh.scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=closeSheet;
+function caption(c,lang){const hook={en:`🔥 ${c.yr} ${title(c)}, ${c.own===1?'single owner':'well kept'}, ${c.tr.toLowerCase()}. Ready for test drive this weekend!`,
+ hi:`🔥 ${lakh(c.price)} mein ${c.yr} ${title(c)}! ${c.own===1?'Single owner':'Ekdum fit'}, ${c.tr==='Automatic'?'automatic':'manual'}, papers clear. Weekend pe test drive book karo!`,
+ gu:`🔥 ${c.yr} ${title(c)} ફક્ત ${lakh(c.price)} માં! ${c.own===1?'પહેલો માલિક':'એકદમ ફિટ'}, પેપર ક્લિયર. આજે જ ટેસ્ટ ડ્રાઈવ બુક કરો!`}[lang];
+ return `${hook}
+
+🚘 ${title(c)} ${c.var}
+Model : ${c.yr}
+Fuel : ${c.fuel}
+Owner : ${c.own}
+Transmission : ${c.tr}
+Kms driven : ${c.km.toLocaleString('en-IN')} genuine
+Insurance : ${c.ins}
+Price : ${c.price.toLocaleString('en-IN')}
+EMI from : ${inr(emi(c.price).emi)}/month*
+
+📍 JB Cars, Ahmedabad
+💬 DM “${c.model.toUpperCase().replace(/\s/g,'')}” or WhatsApp for test drive. Our AI replies instantly, 24/7.
+
+#usedcarsahmedabad #jbcars #secondhandcars #${c.make.toLowerCase()}${c.model.toLowerCase().replace(/\s/g,'')} #ahmedabadcars #preownedcars #carsforsale #gujarat
+*Indicative EMI`}
+async function typeCap(el,txt){el.textContent='';const id=el._id=Math.random();for(let i=0;i<txt.length;i+=6){if(el._id!==id)return;el.textContent=txt.slice(0,i+6);await new Promise(r=>setTimeout(r,8*SPEED))}}
+/* ---------- SELL ---------- */
+const NEW={Maruti:{Swift:7.2e5,Baleno:8.2e5,Dzire:7.8e5,Brezza:10.5e5,Ertiga:10.5e5,'Wagon R':6e5},Hyundai:{i20:8.8e5,Venue:10.5e5,Creta:14.5e5,Verna:13e5,'Grand i10':6.8e5},Tata:{Nexon:10.5e5,Tiago:6.5e5,Altroz:8e5,Harrier:19e5},Kia:{Sonet:11e5,Seltos:15e5},Honda:{City:13e5,Amaze:8e5},Mahindra:{XUV300:11e5,Scorpio:16e5,Thar:15e5,'XUV700':20e5},Toyota:{'Innova Crysta':21e5,Glanza:8e5,Fortuner:38e5},BMW:{'3 Series':48e5,'5 Series':65e5}};
+const sMake=$('#sMake'),sModel=$('#sModel');sMake.innerHTML=Object.keys(NEW).map(m=>`<option>${m}</option>`).join('');
+const fillModels=()=>{sModel.innerHTML=Object.keys(NEW[sMake.value]).map(m=>`<option>${m}</option>`).join('')};sMake.onchange=fillModels;fillModels();
+$('#sYear').innerHTML=Array.from({length:14},(_,i)=>2025-i).map(y=>`<option${y===2019?' selected':''}>${y}</option>`).join('');
+sMake.value='Hyundai';fillModels();sModel.value='Creta';
+$('#sCond').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sCond button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#valBtn').onclick=valuate;
+function valuate(){const mk=sMake.value,md=sModel.value,yr=+$('#sYear').value,km=+$('#sKm').value||0,own=+$('#sOwner').value,cond=+$$('#sCond button').find(b=>b.classList.contains('on')).dataset.v,fuel=$('#sFuel').value;
+ const base=NEW[mk][md],age=Math.max(0,2026-yr);let v=base*.88*Math.pow(.92,Math.max(0,age-1));
+ const expKm=age*11000,kmAdj=Math.max(-.18,Math.min(.06,-(km-expKm)/100000*.08));v*=1+kmAdj;const ownAdj=own===1?0:own===2?-.05:-.1;v*=1+ownAdj;v*=cond;const fAdj=fuel==='Diesel'&&age>8?-.06:fuel.includes('CNG')?-.02:0;v*=1+fAdj;
+ const lo=Math.round(v*.95/5000)*5000,hi=Math.round(v*1.04/5000)*5000;const o=$('#valOut');o.style.display='block';
+ o.innerHTML=`<div class="lab">Estimated price range · ${yr} ${mk} ${md}</div><div class="big">${lakh(lo)} – ${lakh(hi)}</div><div style="font-size:12px;color:var(--mute)">Final offer after a 20-minute physical inspection</div><div class="bar"><i></i></div>
+ <div class="factors"><div><span>Age</span><b>${age} yrs</b></div><div><span>Kms vs typical (${(expKm/1000).toFixed(0)}k)</span><b style="color:${kmAdj>=0?'var(--green)':'var(--red2)'}">${kmAdj>=0?'+':''}${(kmAdj*100).toFixed(1)}%</b></div><div><span>Ownership</span><b>${ownAdj?((ownAdj*100)+'%'):'No change'}</b></div><div><span>Condition</span><b>${cond>1?'+4%':cond<1?'−8%':'No change'}</b></div></div>
+ <div class="row" style="gap:8px;margin-top:14px"><button class="btn ghost grow" onclick="toast('Exchange: upgrade options sent on WhatsApp (demo)')">Exchange instead</button><button class="btn grow" onclick="bookInsp(this)">Book free inspection</button></div>`;
+ o.scrollIntoView({behavior:'smooth',block:'start'});window.__valDone=true}
+function bookInsp(b){b.textContent='✓ Sat 11 am booked';b.disabled=true;addLead({src:'ig',h:'Seller · IG DM · 97•••530',p:`${$('#sYear').value} ${sMake.value} ${sModel.value} · inspection Sat 11 am`,s:81});toast('Inspection booked · purchase lead added')}
+/* ---------- LEADS ---------- */
+const LEADS=[
+ {src:'wa',h:'WhatsApp · 99•••402',p:'Creta diesel · asked for best price + exchange of 2016 i20',s:88,when:'2h'},
+ {src:'ig',h:'IG DM · 70•••915',p:'Reel reply “price?” on BMW 320d · finance asked',s:84,when:'4h'},
+ {src:'olx',h:'OLX · 96•••337',p:'Swift VXi · visiting Saturday with family',s:79,when:'Yesterday'},
+ {src:'wk',h:'Walk-in · 98•••660',p:'Dzire CNG · loan documents pending',s:72,when:'Yesterday'},
+ {src:'wa',h:'WhatsApp · 63•••118',p:'Budget 5 lakh, any hatchback · stock alert on',s:58,when:'2d'},
+];
+const FU=[['10:00','Reminder: test drive at 11 am','WhatsApp · 98•••214 · Kia Sonet'],['12:30','“Still thinking about the Creta?”','Auto follow-up · day 3 · 99•••402'],['4:00','Loan docs checklist','Dzire CNG · walk-in lead'],['7:30','New-arrival alert: 2 hatchbacks under 5.5 lakh','Sent to 14 waiting buyers']];
+const srcL={wa:'WA',ig:'IG',olx:'OLX',wk:'WALK'};
+function leadRow(l,cls=''){return `<div class="lead ${cls}"><div class="src ${l.src}">${srcL[l.src]}</div><div class="grow"><h5>${l.h}</h5><p>${l.p}</p></div><div><div class="sc2" style="color:${l.s>=85?'var(--red2)':l.s>=70?'var(--amber)':'var(--mute)'}">${l.s}</div><div style="font-size:10px;color:var(--mute2);text-align:right">${l.when||'now'}</div></div></div>`}
+function renderLeads(){const sorted=LEADS.slice().sort((a,b)=>(b.top||0)-(a.top||0)||b.s-a.s);$('#leadList').innerHTML=sorted.map(l=>leadRow(l,l.fresh?'new':'')).join('');LEADS.forEach(l=>l.fresh=0);
+ $('#fuList').innerHTML=FU.map(f=>`<div class="fu"><div class="when">${f[0]}</div><div class="grow"><b>${f[1]}</b><p>${f[2]}</p></div><span class="tag g">Auto</span></div>`).join('')}
+let newLeads=0;function addLead(l){l.fresh=1;l.when='now';LEADS.unshift(l);newLeads++;const d=$('#leadDot');d.textContent=newLeads;d.style.display='block';renderLeads()}
+function countUp(el,to,suf=''){let s=null;const f=t=>{if(!s)s=t;const u=Math.min(1,(t-s)/(1100*SPEED));el.textContent=Math.round(to*(1-Math.pow(1-u,3)))+suf;if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function animLeads(){countUp($('#k1'),146+newLeads);countUp($('#k2'),98,'%');countUp($('#k3'),23+(booked?1:0));countUp($('#k4'),52);
+ const F=[['Enquiries',146],['Qualified by AI',88],['Test drives',24],['Visits done',17],['Deals closed',7]];
+ $('#funnel').innerHTML=F.map(f=>`<div class="fr"><span>${f[0]}</span><div class="tr"><i data-w="${f[1]/146*100}"></i></div><b>${f[1]}</b></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#funnel i').forEach(i=>i.style.width=i.dataset.w+'%')));renderLeads()}
+/* ---------- ROUTER ---------- */
+function go(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===v));history.replaceState(null,'',location.pathname+location.search+'#'+v);window.scrollTo(0,0);
+ if(v==='leads'){newLeads=0;$('#leadDot').style.display='none';animLeads()}if(v==='stock')renderGrid({},false);
+ if(v==='chat'&&!msgs.children.length)demo()}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.go));
+window.go=go;window.openCar=openCar;window.closeSheet=closeSheet;window.bookInsp=bookInsp;window.toast=toast;
+renderLeads();
+go((location.hash||'#chat').slice(1).split('?')[0]||'chat');
+</script>
+</body>
+</html>
